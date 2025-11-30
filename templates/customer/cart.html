@@ -16,8 +16,17 @@
                 <img src="{{ item.product.get_images()[0] if item.product.get_images() else 'https://via.placeholder.com/50' }}"
                     alt="" class="circle">
                 <span class="title"><b>{{ item.product.name }}</b></span>
-                <p>Price: ${{ item.product.price }} <br>
+                <p>
+                    {% if item.product.discount > 0 %}
+                    Price: <span style="text-decoration: line-through; color: red;">${{ item.product.price }}</span>
+                    ${{ "%.2f"|format(item.product.price * (1 - item.product.discount / 100)) }}
+                    <br>
+                    Subtotal: ${{ "%.2f"|format(item.product.price * (1 - item.product.discount / 100) * item.quantity)
+                    }}
+                    {% else %}
+                    Price: ${{ item.product.price }} <br>
                     Subtotal: ${{ item.product.price * item.quantity }}
+                    {% endif %}
                 </p>
                 <form action="{{ url_for('customer.update_cart', id=item.id) }}" method="POST"
                     style="display: inline-block; margin-top: 10px;">

@@ -24,8 +24,11 @@ def product_detail(id):
 @login_required
 def cart():
     cart_items = CartItem.query.filter_by(user_id=current_user.id).all()
-    total = sum(item.product.price * item.quantity for item in cart_items) # Should account for discount in real app
-    return render_template('customer/cart.html', cart_items=cart_items, total=total)
+    total = 0
+    for item in cart_items:
+        discounted_price = item.product.price * (1 - item.product.discount / 100)
+        total += discounted_price * item.quantity
+    return render_template('customer/cart.html', cart_items=cart_items, total=round(total, 2))
 
 @customer.route('/add_to_cart/<int:product_id>', methods=['POST'])
 @login_required
@@ -112,7 +115,10 @@ def checkout():
         flash('Your cart is empty.', 'error')
         return redirect(url_for('customer.home'))
         
-    total = sum(item.product.price * item.quantity for item in cart_items)
+    total = 0
+    for item in cart_items:
+        discounted_price = item.product.price * (1 - item.product.discount / 100)
+        total += discounted_price * item.quantity
     
     if request.method == 'POST':
         # Process Address
@@ -131,11 +137,12 @@ def checkout():
         
         # Move cart items to order items
         for item in cart_items:
+            discounted_price = item.product.price * (1 - item.product.discount / 100)
             order_item = OrderItem(
                 order_id=order.id,
                 product_id=item.product_id,
                 quantity=item.quantity,
-                price_at_purchase=item.product.price
+                price_at_purchase=discounted_price
             )
             db.session.add(order_item)
             # Reduce stock
@@ -146,4 +153,4 @@ def checkout():
         flash('Order placed successfully!', 'success')
         return redirect(url_for('customer.home'))
         
-    return render_template('customer/checkout.html', cart_items=cart_items, total=total)
+    return render_template('customer/checkout.html', cart_items=cart_items, total=round(total, 2))

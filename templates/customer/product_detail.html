@@ -32,7 +32,40 @@
                 {% endfor %}
                 <span>(Static Reviews)</span>
         </div>
-        <p class="flow-text">{{ product.description }}</p>
+        <div id="product-description"
+            style="font-size: 14px; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical;">
+            {{ product.description }}
+        </div>
+        <button id="toggle-description" class="btn-flat blue-text"
+            style="padding: 0; text-transform: none; display: none; margin-bottom: 20px;"
+            onclick="toggleDescription()">Show More</button>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const desc = document.getElementById('product-description');
+                const btn = document.getElementById('toggle-description');
+                // Check if content overflows (approximate check based on height)
+                // A better way is to check scrollHeight vs clientHeight, but clientHeight might be clamped.
+                // We can check if the text is long enough.
+                if (desc.scrollHeight > desc.clientHeight) {
+                    btn.style.display = 'block';
+                }
+            });
+
+            function toggleDescription() {
+                const desc = document.getElementById('product-description');
+                const btn = document.getElementById('toggle-description');
+
+                if (desc.style.webkitLineClamp !== 'unset') {
+                    desc.style.webkitLineClamp = 'unset';
+                    desc.style.overflow = 'visible';
+                    btn.innerText = 'Show Less';
+                } else {
+                    desc.style.webkitLineClamp = '6';
+                    desc.style.overflow = 'hidden';
+                    btn.innerText = 'Show More';
+                }
+            }
+        </script>
 
         <form action="{{ url_for('customer.add_to_cart', product_id=product.id) }}" method="POST">
             <div class="valign-wrapper" style="margin-bottom: 20px;">

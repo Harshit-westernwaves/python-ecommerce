@@ -38,8 +38,17 @@
             </li>
             {% for item in cart_items %}
             <li class="collection-item">
-                <div>{{ item.product.name }} x {{ item.quantity }}<a href="#!" class="secondary-content">${{
-                        item.product.price * item.quantity }}</a></div>
+                <div>{{ item.product.name }} x {{ item.quantity }}
+                    <a href="#!" class="secondary-content">
+                        {% if item.product.discount > 0 %}
+                        <span style="text-decoration: line-through; color: red; margin-right: 5px;">${{
+                            "%.2f"|format(item.product.price * item.quantity) }}</span>
+                        ${{ "%.2f"|format(item.product.price * (1 - item.product.discount / 100) * item.quantity) }}
+                        {% else %}
+                        ${{ item.product.price * item.quantity }}
+                        {% endif %}
+                    </a>
+                </div>
             </li>
             {% endfor %}
             <li class="collection-item active">
