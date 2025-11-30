@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col s12">
+        <h3>Sales Review</h3>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col s12">
+        {% if orders %}
+        <table class="highlight responsive-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.user.email }}</td>
+                    <td>{{ order.date_ordered.strftime('%Y-%m-%d') }}</td>
+                    <td>${{ order.total_price }}</td>
+                    <td>{{ order.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No sales found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

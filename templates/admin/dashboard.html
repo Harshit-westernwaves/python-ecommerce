@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col s12">
+        <h3>Admin Dashboard</h3>
+        <a href="{{ url_for('admin.new_product') }}" class="btn waves-effect waves-light green"><i
+                class="material-icons left">add</i>New Product</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col s12">
+        <table class="highlight responsive-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>${{ product.price }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.edit_product', id=product.id) }}" class="btn-small blue"><i
+                                class="material-icons">edit</i></a>
+                        <form action="{{ url_for('admin.delete_product', id=product.id) }}" method="POST"
+                            style="display:inline;">
+                            <button type="submit" class="btn-small red" onclick="return confirm('Are you sure?')"><i
+                                    class="material-icons">delete</i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

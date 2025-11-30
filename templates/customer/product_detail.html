@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row" style="margin-top: 30px;">
+    <div class="col s12 m6">
+        <div class="card">
+            <div class="card-image">
+                <img id="main-image" src="{{ images[0] if images else 'https://via.placeholder.com/400' }}"
+                    style="height: 400px; object-fit: contain;">
+            </div>
+            <div class="card-content">
+                <div class="row">
+                    {% for img in images %}
+                    <div class="col s3">
+                        <img src="{{ img }}" class="responsive-img" style="cursor: pointer; border: 1px solid #ddd;"
+                            onclick="document.getElementById('main-image').src=this.src">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col s12 m6">
+        <h3>{{ product.name }}</h3>
+        <h4>${{ product.price }}</h4>
+        <div class="star-rating">
+            {% for i in range(5) %}
+            {% if i < product.rating %} <i class="material-icons amber-text">star</i>
+                {% else %}
+                <i class="material-icons grey-text">star_border</i>
+                {% endif %}
+                {% endfor %}
+                <span>(Static Reviews)</span>
+        </div>
+        <p class="flow-text">{{ product.description }}</p>
+
+        <form action="{{ url_for('customer.add_to_cart', product_id=product.id) }}" method="POST">
+            <div class="valign-wrapper" style="margin-bottom: 20px;">
+                <button type="button" class="btn-floating waves-effect waves-light grey lighten-1"
+                    onclick="updateDetailQuantity(-1)"><i class="material-icons">remove</i></button>
+                <div class="input-field inline" style="margin: 0 10px; width: 60px;">
+                    <input id="detail-quantity" type="number" name="quantity" value="1" min="1"
+                        max="{{ product.stock }}" style="text-align: center;">
+                    <label for="detail-quantity" class="active">Quantity</label>
+                </div>
+                <button type="button" class="btn-floating waves-effect waves-light grey lighten-1"
+                    onclick="updateDetailQuantity(1)"><i class="material-icons">add</i></button>
+            </div>
+            <button type="submit" class="btn-large waves-effect waves-light blue"><i
+                    class="material-icons left">add_shopping_cart</i>Add to Cart</button>
+        </form>
+        <script>
+            function updateDetailQuantity(change) {
+                const input = document.getElementById('detail-quantity');
+                let newVal = parseInt(input.value) + change;
+                const max = parseInt(input.getAttribute('max'));
+
+                if (newVal < 1) newVal = 1;
+                if (newVal > max) {
+                    M.toast({ html: 'Cannot exceed available stock!' });
+                    newVal = max;
+                }
+                input.value = newVal;
+            }
+        </script>
+        <br>
+        <a href="{{ url_for('customer.add_to_wishlist', product_id=product.id) }}"
+            class="btn waves-effect waves-light pink"><i class="material-icons left">favorite</i>Add to Wishlist</a>
+
+        <div class="section">
+            <h5>Reviews</h5>
+            <ul class="collection">
+                <li class="collection-item avatar">
+                    <i class="material-icons circle">person</i>
+                    <span class="title">John Doe</span>
+                    <p>Great product! Highly recommended.<br>
+                        <i class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i>
+                    </p>
+                </li>
+                <li class="collection-item avatar">
+                    <i class="material-icons circle">person</i>
+                    <span class="title">Jane Smith</span>
+                    <p>Good value for money.<br>
+                        <i class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny amber-text">star</i><i
+                            class="material-icons tiny grey-text">star_border</i>
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
