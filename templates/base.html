@@ -57,7 +57,7 @@
     <nav>
         <div class="nav-wrapper">
             <a href="{{ url_for('customer.home') }}" class="brand-logo"><i
-                    class="material-icons">shopping_cart</i>ShopMUI</a>
+                    class="material-icons">storefront</i>ShopWithMe</a>
             <ul id="nav-mobile" class="right hide-on-med-and-down">
                 {% if current_user.is_authenticated %}
                 {% if current_user.role == 'admin' %}
@@ -94,22 +94,6 @@
 
         {% block content %}{% endblock %}
     </main>
-
-    <footer class="page-footer grey darken-3">
-        <div class="container">
-            <div class="row">
-                <div class="col l6 s12">
-                    <h5 class="white-text">ShopMUI</h5>
-                    <p class="grey-text text-lighten-4">Modern E-commerce experience.</p>
-                </div>
-            </div>
-        </div>
-        <div class="footer-copyright">
-            <div class="container">
-                © 2023 ShopMUI
-            </div>
-        </div>
-    </footer>
 
     <!-- Materialize JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>

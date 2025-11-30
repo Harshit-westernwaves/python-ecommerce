@@ -35,13 +35,34 @@
         <p class="flow-text">{{ product.description }}</p>
 
         <form action="{{ url_for('customer.add_to_cart', product_id=product.id) }}" method="POST">
-            <div class="input-field">
-                <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
-                <label for="quantity">Quantity</label>
+            <div class="valign-wrapper" style="margin-bottom: 20px;">
+                <button type="button" class="btn-floating waves-effect waves-light grey lighten-1"
+                    onclick="updateDetailQuantity(-1)"><i class="material-icons">remove</i></button>
+                <div class="input-field inline" style="margin: 0 10px; width: 60px;">
+                    <input id="detail-quantity" type="number" name="quantity" value="1" min="1"
+                        max="{{ product.stock }}" style="text-align: center;">
+                    <label for="detail-quantity" class="active">Quantity</label>
+                </div>
+                <button type="button" class="btn-floating waves-effect waves-light grey lighten-1"
+                    onclick="updateDetailQuantity(1)"><i class="material-icons">add</i></button>
             </div>
             <button type="submit" class="btn-large waves-effect waves-light blue"><i
                     class="material-icons left">add_shopping_cart</i>Add to Cart</button>
         </form>
+        <script>
+            function updateDetailQuantity(change) {
+                const input = document.getElementById('detail-quantity');
+                let newVal = parseInt(input.value) + change;
+                const max = parseInt(input.getAttribute('max'));
+
+                if (newVal < 1) newVal = 1;
+                if (newVal > max) {
+                    M.toast({ html: 'Cannot exceed available stock!' });
+                    newVal = max;
+                }
+                input.value = newVal;
+            }
+        </script>
         <br>
         <a href="{{ url_for('customer.add_to_wishlist', product_id=product.id) }}"
             class="btn waves-effect waves-light pink"><i class="material-icons left">favorite</i>Add to Wishlist</a>

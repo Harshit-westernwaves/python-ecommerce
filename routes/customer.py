@@ -57,8 +57,11 @@ def update_cart(id):
     
     new_quantity = int(request.form.get('quantity'))
     if new_quantity > 0:
-        cart_item.quantity = new_quantity
-        db.session.commit()
+        if cart_item.product.stock < new_quantity:
+            flash(f'Only {cart_item.product.stock} units available.', 'error')
+        else:
+            cart_item.quantity = new_quantity
+            db.session.commit()
     else:
         db.session.delete(cart_item)
         db.session.commit()
