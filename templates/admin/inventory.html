@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col s12">
+        <h3>Inventory Management</h3>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col s12">
+        <table class="highlight responsive-table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Current Stock</th>
+                    <th>Update Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>
+                        <form action="{{ url_for('admin.update_inventory', id=product.id) }}" method="POST" class="row"
+                            style="margin-bottom: 0;">
+                            <div class="input-field col s6">
+                                <input type="number" name="stock" value="{{ product.stock }}" required>
+                            </div>
+                            <div class="col s6">
+                                <button type="submit" class="btn waves-effect waves-light blue">Update</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

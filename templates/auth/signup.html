@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col s12 m6 offset-m3">
+        <div class="card">
+            <div class="card-content">
+                <span class="card-title center-align">Sign Up</span>
+                <form method="POST" action="{{ url_for('auth.signup') }}">
+                    <div class="input-field">
+                        <i class="material-icons prefix">email</i>
+                        <input id="email" type="email" name="email" required>
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="input-field">
+                        <i class="material-icons prefix">phone</i>
+                        <input id="phone" type="tel" name="phone" required>
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="input-field">
+                        <i class="material-icons prefix">lock</i>
+                        <input id="password" type="password" name="password" required>
+                        <label for="password">Password (Min 8 chars, Upper, Lower, Number)</label>
+                    </div>
+                    <div class="input-field">
+                        <i class="material-icons prefix">lock_outline</i>
+                        <input id="confirm_password" type="password" name="confirm_password" required>
+                        <label for="confirm_password">Confirm Password</label>
+                    </div>
+                    <div class="center-align">
+                        <button class="btn waves-effect waves-light" type="submit">Sign Up
+                            <i class="material-icons right">person_add</i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-action center-align">
+                <a href="{{ url_for('auth.login') }}">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
